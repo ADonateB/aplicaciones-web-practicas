@@ -81,3 +81,44 @@ Ejemplo
 192.168.1.100 web1.local
 192.168.1.100 web2.local
 
+
+Para la seguridad de la segunda web
+
+Poner esto para crear un usuario
+
+sudo htpasswd -c /etc/apache2/.htpasswd servidor
+
+Poner un nombre y una contraseña
+
+
+Ahora entra aqui y pon esto:
+
+sudo nano /etc/apache2/sites-available/web2.conf
+
+Ejemplo
+
+<VirtualHost *:80>
+
+    ServerName web2.local
+    DocumentRoot /var/www/web2
+
+    <Directory /var/www/web2>
+        Options Indexes FollowSymLinks
+        AllowOverride None
+        AuthType Basic
+        AuthName "Zona privada"
+        AuthUserFile /etc/apache2/.htpasswd
+        Require valid-user
+    </Directory>
+
+</VirtualHost>
+
+
+Para ver que todo esta bien escrito
+
+sudo apache2ctl configtest
+
+
+Reiniciar apache
+
+sudo systemctl reload apache2
