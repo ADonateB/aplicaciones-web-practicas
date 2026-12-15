@@ -122,3 +122,72 @@ sudo apache2ctl configtest
 Reiniciar apache
 
 sudo systemctl reload apache2
+
+
+
+
+Maria DB
+
+sudo apt update
+
+
+Instalamos maria db
+
+sudo apt install mariadb-server -y
+
+
+status
+
+sudo systemctl status mariadb
+
+
+Entramos en maria db
+
+sudo mariadb
+
+
+Crear bases de datos para las webs
+
+CREATE DATABASE web1;
+CREATE DATABASE web2;
+
+Crear usuario para cada base de datos
+
+CREATE USER 'usuario1'@'localhost' IDENTIFIED BY 'Clave123';
+CREATE USER 'usuario2'@'localhost' IDENTIFIED BY 'Clave456';
+
+
+Permisos a usuairos
+
+GRANT ALL PRIVILEGES ON web1.* TO 'usuario1'@'localhost';
+GRANT ALL PRIVILEGES ON web2.* TO 'usuario2'@'localhost';
+
+
+Crear tablas para cada uno (deja lo de VARCHAR)
+
+USE web1;
+CREATE TABLE alumnos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50)
+);
+
+USE web2;
+CREATE TABLE alumnos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50)
+);
+
+
+Datos de prueba
+
+INSERT INTO alumnos (nombre) VALUES ('Juan');
+
+
+Consultar datos
+
+SELECT * FROM alumnos;
+
+
+Salir
+
+exit
