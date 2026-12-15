@@ -1,1 +1,83 @@
+Instalar apache2
+
+sudo apt install apache2-utils -y
+
+Para ver status y reiniciar
+
+sudo systemctl status apache2
+sudo systemctl restart apache2
+
+
+Crear dos webs
+
+sudo mkdir /var/www/web1
+sudo mkdir /var/www/web2
+
+
+Escribir el indice de las paginas
+
+sudo nano /var/www/web1/index.html
+sudo nano /var/www/web2/index.html
+
+
+Ejemplo:
+<html>
+<head>
+    <title>Mi primera web</title>
+</head>
+<body>
+    <h1>BIENVENIDO A LA WEB 1</h1>
+    <p>Esta es mi primera pagina web.</p>
+</body>
+</html>
+
+
+Configurar virtual host de apache
+
+sudo nano /etc/apache2/sites-available/web1.conf
+
+Ejemplo
+<VirtualHost *:80>
+    ServerName web1.local
+    DocumentRoot /var/www/web1
+
+    <Directory /var/www/web1>
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+Deshabilitar pagina por defecto
+
+sudo a2dissite 000-default.conf
+
+
+
+Activar las dos paginas
+
+sudo a2ensite web1.conf
+sudo a2ensite web2.conf
+
+
+Ver que todo esta bien escrito
+
+sudo apache2ctl configtest
+
+
+Reiniciar apache
+
+sudo systemctl reload apache2
+
+
+
+Cliente
+
+
+Entrar los host y poner la ip del servidor
+
+sudo nano /etc/hosts
+
+
+Ejemplo
+192.168.1.100 web1.local
+192.168.1.100 web2.local
 
